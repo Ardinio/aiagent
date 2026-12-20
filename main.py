@@ -20,14 +20,12 @@ parser.add_argument("user_prompt", type=str, help="User prompt")
 
 def main():
     args = parser.parse_args()
+    messages = [
+        {"role": "user", "content": args.user_prompt},
+    ]
     response = client.chat.completions.create(
         model="openrouter/free",
-        messages=[
-            {
-                "role": "user",
-                "content": args.user_prompt,
-            }
-        ],
+        messages=messages,
     )
     print(f"Prompt tokens: {response.usage.prompt_tokens}")
     print(f"Response tokens: {response.usage.completion_tokens}")
