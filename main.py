@@ -6,9 +6,6 @@ from openai import OpenAI
 load_dotenv()
 api_key = os.environ.get("OPENROUTER_API_KEY")
 
-if api_key == None:
-    raise RuntimeError("No API key found")
-
 client = OpenAI(
     base_url="https://openrouter.ai/api/v1",
     api_key=api_key
@@ -20,6 +17,8 @@ parser.add_argument("--verbose", action="store_true", help="Enable verbose outpu
 
 
 def main():
+    if api_key == None:
+        raise RuntimeError("No API key found")
     args = parser.parse_args()
     messages = [
         {"role": "user", "content": args.user_prompt},
@@ -34,7 +33,7 @@ def main():
         print(f"Prompt tokens: {response.usage.prompt_tokens}")
         print(f"Response tokens: {response.usage.completion_tokens}")
         print(response.choices[0].message.content)
-        
+
     print(response.choices[0].message.content)
 
 
