@@ -1,6 +1,23 @@
 import os
 import subprocess
 
+schema_run_python_file = {
+    "type": "function",
+    "function": {
+        "name": "run_python_file",
+        "description": "Runs the python file",
+        "parameters": {
+            "file_path": {
+                "type": "string",
+                "description": "File path to list the content from",
+            },
+            "args": {
+                # todo
+            },
+        },
+    },
+}
+
 def run_python_file(
     working_directory: str, file_path: str, args: list[str] | None = None
 ) -> str:
