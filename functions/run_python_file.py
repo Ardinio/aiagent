@@ -5,15 +5,23 @@ schema_run_python_file = {
     "type": "function",
     "function": {
         "name": "run_python_file",
-        "description": "Runs the python file",
+        "description": "Runs a python file",
         "parameters": {
-            "file_path": {
-                "type": "string",
-                "description": "File path to list the content from",
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "File path to run the file",
+                },
+                "args": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "description": "Items in an array",
+                    },
+                },
             },
-            "args": {
-                # todo
-            },
+            "required": ["file_path"],
         },
     },
 }

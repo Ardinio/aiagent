@@ -6,12 +6,16 @@ schema_get_file_content = {
     "type": "function",
     "function": {
         "name": "get_file_content",
-        "description": "List the files content",
+        "description": "List the files content of a specified file",
         "parameters": {
-            "file_path": {
-                "type": "string",
-                "description": "File path to list the content from",
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "File path to list the content from.",
+                },
             },
+            "required": ["file_path"],
         },
     },
 }
