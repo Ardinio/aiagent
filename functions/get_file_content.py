@@ -6,13 +6,13 @@ schema_get_file_content = {
     "type": "function",
     "function": {
         "name": "get_file_content",
-        "description": "List the files content of a specified file",
+        "description": f"Retrieves the content (at most {MAX_CHARS} characters) of a specified file within the working directory",
         "parameters": {
             "type": "object",
             "properties": {
                 "file_path": {
                     "type": "string",
-                    "description": "File path to list the content from.",
+                    "description": "Path to the file to read, relative to the working directory",
                 },
             },
             "required": ["file_path"],
